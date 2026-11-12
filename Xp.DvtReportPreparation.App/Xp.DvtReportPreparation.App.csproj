@@ -5,7 +5,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{EAE70811-CC27-4950-AA6A-71F09C5E305A}</ProjectGuid>
+    <ProjectGuid>{DFB90998-75B1-D072-DC6B-6967256E8A6E}</ProjectGuid>
     <OutputType>WinExe</OutputType>
     <RootNamespace>Xp.DvtReportPreparation.App</RootNamespace>
     <AssemblyName>Xp.DvtReportPreparation.App</AssemblyName>
@@ -24,7 +24,7 @@
     <UpdatePeriodically>false</UpdatePeriodically>
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
-	<InstallUrl Condition="Exists('$(MSBuildProjectDirectory)\..\PublishSettings.local.props')">$(ClickOnceInstallUrl)</InstallUrl>
+    <InstallUrl Condition="Exists('$(MSBuildProjectDirectory)\..\PublishSettings.local.props')">$(ClickOnceInstallUrl)</InstallUrl>
     <ApplicationRevision>1</ApplicationRevision>
     <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
