@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="PublishSettings.local.props" />
+  </Folder>
+  <Project Path="Xp.DvtReportPreparation.App/Xp.DvtReportPreparation.App.csproj" />
+</Solution>
