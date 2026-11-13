@@ -61,8 +61,6 @@ public partial class FileSelectionForm : Form, IFileSelectionView
 
     // Status strip
     private ToolStrip statusStrip;
-    private ToolStripLabel versionLabel;
-    private ToolStripLabel versionCaptionLabel;
     private ToolStripSeparator versionSeparator;
     private ToolStripProgressBar operationProgressBar;
     private ToolStripLabel progressCaptionLabel;
@@ -77,7 +75,10 @@ public partial class FileSelectionForm : Form, IFileSelectionView
     private ToolStripSeparator mainMenuSeparator;
     private ToolStripSeparator templateMenuDownloadSeparator;
     private ToolStripSeparator templateMenuMergeSeparator;
+    private ToolStripButton aboutButton;
+    private ToolStripSeparator toolStripSeparator1;
     private ToolStripSeparator templateMenuEndSeparator;
+
 
     public FileSelectionForm()
     {
@@ -85,10 +86,45 @@ public partial class FileSelectionForm : Form, IFileSelectionView
 
         presenter = new FileSelectionPresenter(new FileSelectionModel(), this);
 
+        // Form events
+        Load += Form1_Load;
+
+        // File menu events
+        openFileMenuItem.Click += ButtonOpenFile_Click;
+        openContainingFolderMenuItem.Click += ButtonOpenFolder_Click;
+        loadLastFileMenuItem.Click += LoadLastFileToolStripMenuItem_Click;
+        resetProgramMenuItem.Click += ButtonReset_Click;
+
+        // Template menu events
+        addCoverPageMenuItem.Click += AddCoverPageToolStripMenuItem_Click;
+        addSummaryPageMenuItem.Click += AddSummaryPageToolStripMenuItem_Click;
+        downloadTemplateFileMenuItem.Click += DownloadTemplateFileToolStripMenuItem_Click;
+        mergeReportWorkbookMenuItem.Click += MergeReportWorkbookToolStripMenuItem_Click;
+        mergeCoverPageMenuItem.Click += MergeCoverPageToolStripMenuItem_Click;
+        mergeSummaryPageMenuItem.Click += MergeSummaryPageToolStripMenuItem_Click;
+
+        // Main operation buttons
+        mergeAndSortButton.Click += ButtonMergeAndSort_Click;
+        mergeButton.Click += ButtonMerge_Click;
+        sortButton.Click += ButtonSort_Click;
+
+        // File selection buttons
+        sourceFilesBrowseButton.Click += ButtonSelectionFile_Click;
+        destinationBrowseButton.Click += ButtonTargetFile_Click;
+
+        // Destination filename events
+        destinationFileNameTextBox.Enter += TextBoxTargetFileFilename_Enter;
+        destinationFileNameTextBox.KeyDown += TextBoxTargetFileFilename_KeyDown;
+        destinationFileNameTextBox.Leave += TextBoxTargetFileFilename_Leave;
+
+        // Target file mode events
+        useExistingFileRadioButton.CheckedChanged += TargetFileMode_CheckedChanged;
+        createNewFileRadioButton.CheckedChanged += TargetFileMode_CheckedChanged;
+
         controlsToDisable.AddRange(new Control[]
         {
-            destinationBrowseButton,
-            sourceFilesBrowseButton
+        destinationBrowseButton,
+        sourceFilesBrowseButton
         });
 
         toolStripButtonsToDisable.Add(fileMenuButton);
@@ -241,8 +277,6 @@ public partial class FileSelectionForm : Form, IFileSelectionView
 
     private void Form1_Load(object sender, EventArgs e)
     {
-        versionLabel.Text = Assembly.GetExecutingAssembly().GetName().Version.ToString();
-        versionLabel.AutoSize = true;
     }
 
     private void ButtonTargetFile_Click(object sender, EventArgs e)
@@ -409,558 +443,587 @@ public partial class FileSelectionForm : Form, IFileSelectionView
 
     private void InitializeComponent()
     {
-        mainPanel = new Panel();
-        statusStrip = new ToolStrip();
-        versionLabel = new ToolStripLabel();
-        versionCaptionLabel = new ToolStripLabel();
-        versionSeparator = new ToolStripSeparator();
-        operationProgressBar = new ToolStripProgressBar();
-        progressCaptionLabel = new ToolStripLabel();
-        progressSeparator = new ToolStripSeparator();
-        operationStatusLabel = new ToolStripLabel();
-        statusSeparator = new ToolStripSeparator();
-        completionStatusLabel = new ToolStripLabel();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FileSelectionForm));
+            this.mainPanel = new System.Windows.Forms.Panel();
+            this.statusStrip = new System.Windows.Forms.ToolStrip();
+            this.versionSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.operationProgressBar = new System.Windows.Forms.ToolStripProgressBar();
+            this.progressCaptionLabel = new System.Windows.Forms.ToolStripLabel();
+            this.progressSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.operationStatusLabel = new System.Windows.Forms.ToolStripLabel();
+            this.statusSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.completionStatusLabel = new System.Windows.Forms.ToolStripLabel();
+            this.mainLayoutTable = new System.Windows.Forms.TableLayoutPanel();
+            this.mergeAndSortButton = new System.Windows.Forms.Button();
+            this.sourceFilesPanel = new System.Windows.Forms.Panel();
+            this.sourceFilesBrowseButton = new System.Windows.Forms.Button();
+            this.sourceFilesTextBox = new System.Windows.Forms.TextBox();
+            this.destinationPanel = new System.Windows.Forms.Panel();
+            this.destinationBrowseButton = new System.Windows.Forms.Button();
+            this.destinationFileNameTextBox = new System.Windows.Forms.TextBox();
+            this.sourceFilesLabel = new System.Windows.Forms.Label();
+            this.destinationLabel = new System.Windows.Forms.Label();
+            this.mergeButton = new System.Windows.Forms.Button();
+            this.sortButton = new System.Windows.Forms.Button();
+            this.directoryPathPanel = new System.Windows.Forms.Panel();
+            this.directoryPathLabel = new System.Windows.Forms.Label();
+            this.targetModePanel = new System.Windows.Forms.Panel();
+            this.createNewFileRadioButton = new System.Windows.Forms.RadioButton();
+            this.useExistingFileRadioButton = new System.Windows.Forms.RadioButton();
+            this.mainMenuStrip = new System.Windows.Forms.ToolStrip();
+            this.fileMenuButton = new System.Windows.Forms.ToolStripDropDownButton();
+            this.openFileMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.openContainingFolderMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.fileMenuOpenSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.loadLastFileMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.fileMenuResetSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.resetProgramMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.mainMenuSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.templateMenuButton = new System.Windows.Forms.ToolStripDropDownButton();
+            this.addCoverPageMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.addSummaryPageMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.templateMenuDownloadSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.downloadTemplateFileMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.mergeReportWorkbookMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.templateMenuMergeSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.mergeCoverPageMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.mergeSummaryPageMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.templateMenuEndSeparator = new System.Windows.Forms.ToolStripSeparator();
+            this.aboutButton = new System.Windows.Forms.ToolStripButton();
+            this.toolStripSeparator1 = new System.Windows.Forms.ToolStripSeparator();
+            this.mainPanel.SuspendLayout();
+            this.statusStrip.SuspendLayout();
+            this.mainLayoutTable.SuspendLayout();
+            this.sourceFilesPanel.SuspendLayout();
+            this.destinationPanel.SuspendLayout();
+            this.directoryPathPanel.SuspendLayout();
+            this.targetModePanel.SuspendLayout();
+            this.mainMenuStrip.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // mainPanel
+            // 
+            this.mainPanel.Controls.Add(this.statusStrip);
+            this.mainPanel.Controls.Add(this.mainLayoutTable);
+            this.mainPanel.Controls.Add(this.mainMenuStrip);
+            this.mainPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.mainPanel.Location = new System.Drawing.Point(0, 0);
+            this.mainPanel.Name = "mainPanel";
+            this.mainPanel.Size = new System.Drawing.Size(1164, 370);
+            this.mainPanel.TabIndex = 0;
+            // 
+            // statusStrip
+            // 
+            this.statusStrip.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.statusStrip.GripStyle = System.Windows.Forms.ToolStripGripStyle.Hidden;
+            this.statusStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripSeparator1,
+            this.aboutButton,
+            this.versionSeparator,
+            this.operationProgressBar,
+            this.progressCaptionLabel,
+            this.progressSeparator,
+            this.operationStatusLabel,
+            this.statusSeparator,
+            this.completionStatusLabel});
+            this.statusStrip.Location = new System.Drawing.Point(0, 343);
+            this.statusStrip.Name = "statusStrip";
+            this.statusStrip.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
+            this.statusStrip.Size = new System.Drawing.Size(1164, 27);
+            this.statusStrip.TabIndex = 2;
+            this.statusStrip.Text = "statusStrip";
+            // 
+            // versionSeparator
+            // 
+            this.versionSeparator.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.versionSeparator.Margin = new System.Windows.Forms.Padding(0, 2, 0, 2);
+            this.versionSeparator.Name = "versionSeparator";
+            this.versionSeparator.Size = new System.Drawing.Size(6, 23);
+            // 
+            // operationProgressBar
+            // 
+            this.operationProgressBar.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.operationProgressBar.ForeColor = System.Drawing.Color.SpringGreen;
+            this.operationProgressBar.Margin = new System.Windows.Forms.Padding(0, 2, 2, 2);
+            this.operationProgressBar.Name = "operationProgressBar";
+            this.operationProgressBar.Padding = new System.Windows.Forms.Padding(2);
+            this.operationProgressBar.Size = new System.Drawing.Size(82, 23);
+            this.operationProgressBar.Step = 1;
+            // 
+            // progressCaptionLabel
+            // 
+            this.progressCaptionLabel.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.progressCaptionLabel.AutoSize = false;
+            this.progressCaptionLabel.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            this.progressCaptionLabel.Margin = new System.Windows.Forms.Padding(2, 2, 0, 2);
+            this.progressCaptionLabel.Name = "progressCaptionLabel";
+            this.progressCaptionLabel.Size = new System.Drawing.Size(60, 22);
+            this.progressCaptionLabel.Text = "Progress";
+            // 
+            // progressSeparator
+            // 
+            this.progressSeparator.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.progressSeparator.Margin = new System.Windows.Forms.Padding(0, 2, 0, 2);
+            this.progressSeparator.Name = "progressSeparator";
+            this.progressSeparator.Size = new System.Drawing.Size(6, 23);
+            // 
+            // operationStatusLabel
+            // 
+            this.operationStatusLabel.AutoSize = false;
+            this.operationStatusLabel.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            this.operationStatusLabel.Name = "operationStatusLabel";
+            this.operationStatusLabel.Size = new System.Drawing.Size(200, 24);
+            this.operationStatusLabel.Text = "Status: Standby";
+            this.operationStatusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // statusSeparator
+            // 
+            this.statusSeparator.Name = "statusSeparator";
+            this.statusSeparator.Size = new System.Drawing.Size(6, 27);
+            // 
+            // completionStatusLabel
+            // 
+            this.completionStatusLabel.AutoSize = false;
+            this.completionStatusLabel.Name = "completionStatusLabel";
+            this.completionStatusLabel.Size = new System.Drawing.Size(400, 24);
+            this.completionStatusLabel.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // mainLayoutTable
+            // 
+            this.mainLayoutTable.ColumnCount = 14;
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 7.142858F));
+            this.mainLayoutTable.Controls.Add(this.mergeAndSortButton, 5, 6);
+            this.mainLayoutTable.Controls.Add(this.sourceFilesPanel, 3, 4);
+            this.mainLayoutTable.Controls.Add(this.destinationPanel, 3, 2);
+            this.mainLayoutTable.Controls.Add(this.sourceFilesLabel, 1, 4);
+            this.mainLayoutTable.Controls.Add(this.destinationLabel, 1, 2);
+            this.mainLayoutTable.Controls.Add(this.mergeButton, 5, 7);
+            this.mainLayoutTable.Controls.Add(this.sortButton, 7, 7);
+            this.mainLayoutTable.Controls.Add(this.directoryPathPanel, 3, 3);
+            this.mainLayoutTable.Controls.Add(this.targetModePanel, 3, 1);
+            this.mainLayoutTable.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.mainLayoutTable.Location = new System.Drawing.Point(0, 25);
+            this.mainLayoutTable.Margin = new System.Windows.Forms.Padding(0);
+            this.mainLayoutTable.Name = "mainLayoutTable";
+            this.mainLayoutTable.RowCount = 9;
+            this.mainLayoutTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            this.mainLayoutTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.mainLayoutTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.mainLayoutTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.mainLayoutTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.mainLayoutTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 20F));
+            this.mainLayoutTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.mainLayoutTable.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.mainLayoutTable.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 40F));
+            this.mainLayoutTable.Size = new System.Drawing.Size(1164, 345);
+            this.mainLayoutTable.TabIndex = 1;
+            // 
+            // mergeAndSortButton
+            // 
+            this.mergeAndSortButton.AutoSize = true;
+            this.mergeAndSortButton.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.mainLayoutTable.SetColumnSpan(this.mergeAndSortButton, 4);
+            this.mergeAndSortButton.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.mergeAndSortButton.Enabled = false;
+            this.mergeAndSortButton.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.mergeAndSortButton.Location = new System.Drawing.Point(418, 227);
+            this.mergeAndSortButton.Name = "mergeAndSortButton";
+            this.mergeAndSortButton.Size = new System.Drawing.Size(326, 29);
+            this.mergeAndSortButton.TabIndex = 14;
+            this.mergeAndSortButton.Text = "Merge && Sort";
+            this.mergeAndSortButton.UseVisualStyleBackColor = true;
+            // 
+            // sourceFilesPanel
+            // 
+            this.sourceFilesPanel.AutoSize = true;
+            this.mainLayoutTable.SetColumnSpan(this.sourceFilesPanel, 10);
+            this.sourceFilesPanel.Controls.Add(this.sourceFilesBrowseButton);
+            this.sourceFilesPanel.Controls.Add(this.sourceFilesTextBox);
+            this.sourceFilesPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.sourceFilesPanel.Location = new System.Drawing.Point(249, 154);
+            this.sourceFilesPanel.Margin = new System.Windows.Forms.Padding(0);
+            this.sourceFilesPanel.Name = "sourceFilesPanel";
+            this.sourceFilesPanel.Size = new System.Drawing.Size(830, 46);
+            this.sourceFilesPanel.TabIndex = 10;
+            // 
+            // sourceFilesBrowseButton
+            // 
+            this.sourceFilesBrowseButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.sourceFilesBrowseButton.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.sourceFilesBrowseButton.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.sourceFilesBrowseButton.Location = new System.Drawing.Point(711, 9);
+            this.sourceFilesBrowseButton.Name = "sourceFilesBrowseButton";
+            this.sourceFilesBrowseButton.Size = new System.Drawing.Size(115, 34);
+            this.sourceFilesBrowseButton.TabIndex = 1;
+            this.sourceFilesBrowseButton.Text = "Select File(s)";
+            this.sourceFilesBrowseButton.UseVisualStyleBackColor = true;
+            // 
+            // sourceFilesTextBox
+            // 
+            this.sourceFilesTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.sourceFilesTextBox.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.sourceFilesTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.sourceFilesTextBox.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.sourceFilesTextBox.Location = new System.Drawing.Point(3, 9);
+            this.sourceFilesTextBox.MinimumSize = new System.Drawing.Size(300, 34);
+            this.sourceFilesTextBox.Multiline = true;
+            this.sourceFilesTextBox.Name = "sourceFilesTextBox";
+            this.sourceFilesTextBox.ReadOnly = true;
+            this.sourceFilesTextBox.Size = new System.Drawing.Size(703, 34);
+            this.sourceFilesTextBox.TabIndex = 0;
+            this.sourceFilesTextBox.WordWrap = false;
+            // 
+            // destinationPanel
+            // 
+            this.destinationPanel.AutoSize = true;
+            this.destinationPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.mainLayoutTable.SetColumnSpan(this.destinationPanel, 10);
+            this.destinationPanel.Controls.Add(this.destinationBrowseButton);
+            this.destinationPanel.Controls.Add(this.destinationFileNameTextBox);
+            this.destinationPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.destinationPanel.Location = new System.Drawing.Point(249, 73);
+            this.destinationPanel.Margin = new System.Windows.Forms.Padding(0);
+            this.destinationPanel.Name = "destinationPanel";
+            this.destinationPanel.Size = new System.Drawing.Size(830, 47);
+            this.destinationPanel.TabIndex = 1;
+            // 
+            // destinationBrowseButton
+            // 
+            this.destinationBrowseButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.destinationBrowseButton.FlatStyle = System.Windows.Forms.FlatStyle.System;
+            this.destinationBrowseButton.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.destinationBrowseButton.Location = new System.Drawing.Point(711, 7);
+            this.destinationBrowseButton.Name = "destinationBrowseButton";
+            this.destinationBrowseButton.Size = new System.Drawing.Size(115, 34);
+            this.destinationBrowseButton.TabIndex = 1;
+            this.destinationBrowseButton.Text = "Select";
+            this.destinationBrowseButton.UseVisualStyleBackColor = true;
+            // 
+            // destinationFileNameTextBox
+            // 
+            this.destinationFileNameTextBox.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.destinationFileNameTextBox.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.destinationFileNameTextBox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.destinationFileNameTextBox.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.destinationFileNameTextBox.Location = new System.Drawing.Point(3, 7);
+            this.destinationFileNameTextBox.MinimumSize = new System.Drawing.Size(300, 34);
+            this.destinationFileNameTextBox.Multiline = true;
+            this.destinationFileNameTextBox.Name = "destinationFileNameTextBox";
+            this.destinationFileNameTextBox.ReadOnly = true;
+            this.destinationFileNameTextBox.Size = new System.Drawing.Size(703, 34);
+            this.destinationFileNameTextBox.TabIndex = 0;
+            this.destinationFileNameTextBox.WordWrap = false;
+            // 
+            // sourceFilesLabel
+            // 
+            this.mainLayoutTable.SetColumnSpan(this.sourceFilesLabel, 2);
+            this.sourceFilesLabel.Dock = System.Windows.Forms.DockStyle.Right;
+            this.sourceFilesLabel.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.sourceFilesLabel.Location = new System.Drawing.Point(90, 157);
+            this.sourceFilesLabel.Margin = new System.Windows.Forms.Padding(3);
+            this.sourceFilesLabel.Name = "sourceFilesLabel";
+            this.sourceFilesLabel.Size = new System.Drawing.Size(156, 40);
+            this.sourceFilesLabel.TabIndex = 6;
+            this.sourceFilesLabel.Text = "Select Source File";
+            this.sourceFilesLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // destinationLabel
+            // 
+            this.mainLayoutTable.SetColumnSpan(this.destinationLabel, 2);
+            this.destinationLabel.Dock = System.Windows.Forms.DockStyle.Right;
+            this.destinationLabel.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.destinationLabel.Location = new System.Drawing.Point(86, 76);
+            this.destinationLabel.Margin = new System.Windows.Forms.Padding(3);
+            this.destinationLabel.Name = "destinationLabel";
+            this.destinationLabel.Size = new System.Drawing.Size(160, 41);
+            this.destinationLabel.TabIndex = 9;
+            this.destinationLabel.Text = "Select Destination File";
+            this.destinationLabel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // mergeButton
+            // 
+            this.mergeButton.AutoSize = true;
+            this.mainLayoutTable.SetColumnSpan(this.mergeButton, 2);
+            this.mergeButton.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.mergeButton.Enabled = false;
+            this.mergeButton.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.mergeButton.Location = new System.Drawing.Point(418, 262);
+            this.mergeButton.Name = "mergeButton";
+            this.mergeButton.Size = new System.Drawing.Size(160, 29);
+            this.mergeButton.TabIndex = 4;
+            this.mergeButton.Text = "Merge";
+            this.mergeButton.UseVisualStyleBackColor = true;
+            // 
+            // sortButton
+            // 
+            this.sortButton.AutoSize = true;
+            this.mainLayoutTable.SetColumnSpan(this.sortButton, 2);
+            this.sortButton.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.sortButton.Enabled = false;
+            this.sortButton.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.sortButton.Location = new System.Drawing.Point(584, 262);
+            this.sortButton.Name = "sortButton";
+            this.sortButton.Size = new System.Drawing.Size(160, 29);
+            this.sortButton.TabIndex = 5;
+            this.sortButton.Text = "Sort";
+            this.sortButton.UseVisualStyleBackColor = true;
+            // 
+            // directoryPathPanel
+            // 
+            this.directoryPathPanel.AutoSize = true;
+            this.mainLayoutTable.SetColumnSpan(this.directoryPathPanel, 10);
+            this.directoryPathPanel.Controls.Add(this.directoryPathLabel);
+            this.directoryPathPanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.directoryPathPanel.Location = new System.Drawing.Point(252, 123);
+            this.directoryPathPanel.Name = "directoryPathPanel";
+            this.directoryPathPanel.Size = new System.Drawing.Size(824, 28);
+            this.directoryPathPanel.TabIndex = 12;
+            // 
+            // directoryPathLabel
+            // 
+            this.directoryPathLabel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.directoryPathLabel.Font = new System.Drawing.Font("Calibri", 9F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.directoryPathLabel.Location = new System.Drawing.Point(-1, -3);
+            this.directoryPathLabel.Margin = new System.Windows.Forms.Padding(3);
+            this.directoryPathLabel.Name = "directoryPathLabel";
+            this.directoryPathLabel.Size = new System.Drawing.Size(825, 28);
+            this.directoryPathLabel.TabIndex = 11;
+            // 
+            // targetModePanel
+            // 
+            this.targetModePanel.AutoSize = true;
+            this.mainLayoutTable.SetColumnSpan(this.targetModePanel, 10);
+            this.targetModePanel.Controls.Add(this.createNewFileRadioButton);
+            this.targetModePanel.Controls.Add(this.useExistingFileRadioButton);
+            this.targetModePanel.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.targetModePanel.Location = new System.Drawing.Point(249, 49);
+            this.targetModePanel.Margin = new System.Windows.Forms.Padding(0);
+            this.targetModePanel.Name = "targetModePanel";
+            this.targetModePanel.Size = new System.Drawing.Size(830, 24);
+            this.targetModePanel.TabIndex = 13;
+            // 
+            // createNewFileRadioButton
+            // 
+            this.createNewFileRadioButton.AutoSize = true;
+            this.createNewFileRadioButton.Font = new System.Drawing.Font("Calibri", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.createNewFileRadioButton.Location = new System.Drawing.Point(101, 3);
+            this.createNewFileRadioButton.Name = "createNewFileRadioButton";
+            this.createNewFileRadioButton.Size = new System.Drawing.Size(83, 18);
+            this.createNewFileRadioButton.TabIndex = 1;
+            this.createNewFileRadioButton.Text = "Create New";
+            this.createNewFileRadioButton.UseVisualStyleBackColor = true;
+            // 
+            // useExistingFileRadioButton
+            // 
+            this.useExistingFileRadioButton.AutoSize = true;
+            this.useExistingFileRadioButton.Font = new System.Drawing.Font("Calibri", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.useExistingFileRadioButton.Location = new System.Drawing.Point(5, 3);
+            this.useExistingFileRadioButton.Name = "useExistingFileRadioButton";
+            this.useExistingFileRadioButton.Size = new System.Drawing.Size(86, 18);
+            this.useExistingFileRadioButton.TabIndex = 0;
+            this.useExistingFileRadioButton.Text = "Use Existing";
+            this.useExistingFileRadioButton.UseVisualStyleBackColor = true;
+            // 
+            // mainMenuStrip
+            // 
+            this.mainMenuStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.fileMenuButton,
+            this.mainMenuSeparator,
+            this.templateMenuButton,
+            this.templateMenuEndSeparator});
+            this.mainMenuStrip.Location = new System.Drawing.Point(0, 0);
+            this.mainMenuStrip.Name = "mainMenuStrip";
+            this.mainMenuStrip.RenderMode = System.Windows.Forms.ToolStripRenderMode.Professional;
+            this.mainMenuStrip.Size = new System.Drawing.Size(1164, 25);
+            this.mainMenuStrip.TabIndex = 0;
+            this.mainMenuStrip.Text = "mainMenuStrip";
+            // 
+            // fileMenuButton
+            // 
+            this.fileMenuButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            this.fileMenuButton.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.openFileMenuItem,
+            this.openContainingFolderMenuItem,
+            this.fileMenuOpenSeparator,
+            this.loadLastFileMenuItem,
+            this.fileMenuResetSeparator,
+            this.resetProgramMenuItem});
+            this.fileMenuButton.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
+            this.fileMenuButton.Name = "fileMenuButton";
+            this.fileMenuButton.Size = new System.Drawing.Size(38, 25);
+            this.fileMenuButton.Text = "File";
+            // 
+            // openFileMenuItem
+            // 
+            this.openFileMenuItem.Enabled = false;
+            this.openFileMenuItem.Name = "openFileMenuItem";
+            this.openFileMenuItem.Size = new System.Drawing.Size(201, 22);
+            this.openFileMenuItem.Text = "Open File";
+            // 
+            // openContainingFolderMenuItem
+            // 
+            this.openContainingFolderMenuItem.Enabled = false;
+            this.openContainingFolderMenuItem.Name = "openContainingFolderMenuItem";
+            this.openContainingFolderMenuItem.Size = new System.Drawing.Size(201, 22);
+            this.openContainingFolderMenuItem.Text = "Open Containing Folder";
+            // 
+            // fileMenuOpenSeparator
+            // 
+            this.fileMenuOpenSeparator.Name = "fileMenuOpenSeparator";
+            this.fileMenuOpenSeparator.Size = new System.Drawing.Size(198, 6);
+            // 
+            // loadLastFileMenuItem
+            // 
+            this.loadLastFileMenuItem.Name = "loadLastFileMenuItem";
+            this.loadLastFileMenuItem.Size = new System.Drawing.Size(201, 22);
+            this.loadLastFileMenuItem.Text = "Load Last File";
+            // 
+            // fileMenuResetSeparator
+            // 
+            this.fileMenuResetSeparator.Name = "fileMenuResetSeparator";
+            this.fileMenuResetSeparator.Size = new System.Drawing.Size(198, 6);
+            // 
+            // resetProgramMenuItem
+            // 
+            this.resetProgramMenuItem.Name = "resetProgramMenuItem";
+            this.resetProgramMenuItem.Size = new System.Drawing.Size(201, 22);
+            this.resetProgramMenuItem.Text = "Reset Program";
+            // 
+            // mainMenuSeparator
+            // 
+            this.mainMenuSeparator.Name = "mainMenuSeparator";
+            this.mainMenuSeparator.Size = new System.Drawing.Size(6, 25);
+            // 
+            // templateMenuButton
+            // 
+            this.templateMenuButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            this.templateMenuButton.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.addCoverPageMenuItem,
+            this.addSummaryPageMenuItem,
+            this.templateMenuDownloadSeparator,
+            this.downloadTemplateFileMenuItem,
+            this.mergeReportWorkbookMenuItem,
+            this.templateMenuMergeSeparator,
+            this.mergeCoverPageMenuItem,
+            this.mergeSummaryPageMenuItem});
+            this.templateMenuButton.Name = "templateMenuButton";
+            this.templateMenuButton.Size = new System.Drawing.Size(69, 22);
+            this.templateMenuButton.Text = "Template";
+            // 
+            // addCoverPageMenuItem
+            // 
+            this.addCoverPageMenuItem.Name = "addCoverPageMenuItem";
+            this.addCoverPageMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.addCoverPageMenuItem.Text = "Add Cover Page";
+            // 
+            // addSummaryPageMenuItem
+            // 
+            this.addSummaryPageMenuItem.Name = "addSummaryPageMenuItem";
+            this.addSummaryPageMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.addSummaryPageMenuItem.Text = "Add Summary Page";
+            // 
+            // templateMenuDownloadSeparator
+            // 
+            this.templateMenuDownloadSeparator.Name = "templateMenuDownloadSeparator";
+            this.templateMenuDownloadSeparator.Size = new System.Drawing.Size(201, 6);
+            // 
+            // downloadTemplateFileMenuItem
+            // 
+            this.downloadTemplateFileMenuItem.Name = "downloadTemplateFileMenuItem";
+            this.downloadTemplateFileMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.downloadTemplateFileMenuItem.Text = "Download Template File";
+            // 
+            // mergeReportWorkbookMenuItem
+            // 
+            this.mergeReportWorkbookMenuItem.Name = "mergeReportWorkbookMenuItem";
+            this.mergeReportWorkbookMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.mergeReportWorkbookMenuItem.Text = "Merge Report Workbook";
+            // 
+            // templateMenuMergeSeparator
+            // 
+            this.templateMenuMergeSeparator.Name = "templateMenuMergeSeparator";
+            this.templateMenuMergeSeparator.Size = new System.Drawing.Size(201, 6);
+            // 
+            // mergeCoverPageMenuItem
+            // 
+            this.mergeCoverPageMenuItem.Name = "mergeCoverPageMenuItem";
+            this.mergeCoverPageMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.mergeCoverPageMenuItem.Text = "Merge Cover Page";
+            // 
+            // mergeSummaryPageMenuItem
+            // 
+            this.mergeSummaryPageMenuItem.Name = "mergeSummaryPageMenuItem";
+            this.mergeSummaryPageMenuItem.Size = new System.Drawing.Size(204, 22);
+            this.mergeSummaryPageMenuItem.Text = "Merge Summary Page";
+            // 
+            // templateMenuEndSeparator
+            // 
+            this.templateMenuEndSeparator.Name = "templateMenuEndSeparator";
+            this.templateMenuEndSeparator.Size = new System.Drawing.Size(6, 25);
+            // 
+            // aboutButton
+            // 
+            this.aboutButton.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.aboutButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
+            this.aboutButton.ImageTransparentColor = System.Drawing.Color.Magenta;
+            this.aboutButton.Name = "aboutButton";
+            this.aboutButton.Size = new System.Drawing.Size(44, 24);
+            this.aboutButton.Text = "About";
+            // 
+            // toolStripSeparator1
+            // 
+            this.toolStripSeparator1.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.toolStripSeparator1.Name = "toolStripSeparator1";
+            this.toolStripSeparator1.Size = new System.Drawing.Size(6, 27);
+            // 
+            // FileSelectionForm
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.BackColor = System.Drawing.Color.LightCyan;
+            this.ClientSize = new System.Drawing.Size(1164, 370);
+            this.Controls.Add(this.mainPanel);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.Name = "FileSelectionForm";
+            this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
+            this.Text = "XP DVT Report Preparation";
+            this.mainPanel.ResumeLayout(false);
+            this.mainPanel.PerformLayout();
+            this.statusStrip.ResumeLayout(false);
+            this.statusStrip.PerformLayout();
+            this.mainLayoutTable.ResumeLayout(false);
+            this.mainLayoutTable.PerformLayout();
+            this.sourceFilesPanel.ResumeLayout(false);
+            this.sourceFilesPanel.PerformLayout();
+            this.destinationPanel.ResumeLayout(false);
+            this.destinationPanel.PerformLayout();
+            this.directoryPathPanel.ResumeLayout(false);
+            this.targetModePanel.ResumeLayout(false);
+            this.targetModePanel.PerformLayout();
+            this.mainMenuStrip.ResumeLayout(false);
+            this.mainMenuStrip.PerformLayout();
+            this.ResumeLayout(false);
 
-        mainLayoutTable = new TableLayoutPanel();
-        mergeAndSortButton = new Button();
-        sourceFilesPanel = new Panel();
-        sourceFilesBrowseButton = new Button();
-        sourceFilesTextBox = new TextBox();
-        destinationPanel = new Panel();
-        destinationBrowseButton = new Button();
-        destinationFileNameTextBox = new TextBox();
-        sourceFilesLabel = new Label();
-        destinationLabel = new Label();
-        mergeButton = new Button();
-        sortButton = new Button();
-        directoryPathPanel = new Panel();
-        directoryPathLabel = new Label();
-        targetModePanel = new Panel();
-        createNewFileRadioButton = new RadioButton();
-        useExistingFileRadioButton = new RadioButton();
-
-        mainMenuStrip = new ToolStrip();
-        fileMenuButton = new ToolStripDropDownButton();
-        openFileMenuItem = new ToolStripMenuItem();
-        openContainingFolderMenuItem = new ToolStripMenuItem();
-        fileMenuOpenSeparator = new ToolStripSeparator();
-        loadLastFileMenuItem = new ToolStripMenuItem();
-        fileMenuResetSeparator = new ToolStripSeparator();
-        resetProgramMenuItem = new ToolStripMenuItem();
-        mainMenuSeparator = new ToolStripSeparator();
-
-        templateMenuButton = new ToolStripDropDownButton();
-        addCoverPageMenuItem = new ToolStripMenuItem();
-        addSummaryPageMenuItem = new ToolStripMenuItem();
-        downloadTemplateFileMenuItem = new ToolStripMenuItem();
-        mergeReportWorkbookMenuItem = new ToolStripMenuItem();
-        mergeCoverPageMenuItem = new ToolStripMenuItem();
-        mergeSummaryPageMenuItem = new ToolStripMenuItem();
-        templateMenuDownloadSeparator = new ToolStripSeparator();
-        templateMenuMergeSeparator = new ToolStripSeparator();
-        templateMenuEndSeparator = new ToolStripSeparator();
-
-        SuspendLayout();
-        mainPanel.SuspendLayout();
-        statusStrip.SuspendLayout();
-        mainLayoutTable.SuspendLayout();
-        sourceFilesPanel.SuspendLayout();
-        destinationPanel.SuspendLayout();
-        directoryPathPanel.SuspendLayout();
-        targetModePanel.SuspendLayout();
-        mainMenuStrip.SuspendLayout();
-
-        // Main panel
-
-        mainPanel.Controls.Add(statusStrip);
-        mainPanel.Controls.Add(mainLayoutTable);
-        mainPanel.Controls.Add(mainMenuStrip);
-        mainPanel.Dock = DockStyle.Fill;
-        mainPanel.Location = new Point(0, 0);
-        mainPanel.Name = "mainPanel";
-        mainPanel.Size = new Size(1164, 370);
-        mainPanel.TabIndex = 0;
-
-        // Status strip
-
-        statusStrip.Dock = DockStyle.Bottom;
-        statusStrip.GripStyle = ToolStripGripStyle.Hidden;
-        statusStrip.Items.AddRange(new ToolStripItem[]
-        {
-            versionLabel,
-            versionCaptionLabel,
-            versionSeparator,
-            operationProgressBar,
-            progressCaptionLabel,
-            progressSeparator,
-            operationStatusLabel,
-            statusSeparator,
-            completionStatusLabel
-        });
-        statusStrip.Location = new Point(0, 343);
-        statusStrip.Name = "statusStrip";
-        statusStrip.RenderMode = ToolStripRenderMode.Professional;
-        statusStrip.Size = new Size(1164, 27);
-        statusStrip.TabIndex = 2;
-        statusStrip.Text = "statusStrip";
-
-        versionLabel.Alignment = ToolStripItemAlignment.Right;
-        versionLabel.AutoSize = false;
-        versionLabel.DisplayStyle = ToolStripItemDisplayStyle.Text;
-        versionLabel.Margin = new Padding(2);
-        versionLabel.Name = "versionLabel";
-        versionLabel.Size = new Size(45, 22);
-
-        versionCaptionLabel.Alignment = ToolStripItemAlignment.Right;
-        versionCaptionLabel.DisplayStyle = ToolStripItemDisplayStyle.Text;
-        versionCaptionLabel.Margin = new Padding(2);
-        versionCaptionLabel.Name = "versionCaptionLabel";
-        versionCaptionLabel.Size = new Size(45, 23);
-        versionCaptionLabel.Text = "Version";
-
-        versionSeparator.Alignment = ToolStripItemAlignment.Right;
-        versionSeparator.Margin = new Padding(0, 2, 0, 2);
-        versionSeparator.Name = "versionSeparator";
-        versionSeparator.Size = new Size(6, 23);
-
-        operationProgressBar.Alignment = ToolStripItemAlignment.Right;
-        operationProgressBar.ForeColor = Color.SpringGreen;
-        operationProgressBar.Margin = new Padding(0, 2, 2, 2);
-        operationProgressBar.Name = "operationProgressBar";
-        operationProgressBar.Padding = new Padding(2);
-        operationProgressBar.Size = new Size(82, 23);
-        operationProgressBar.Step = 1;
-
-        progressCaptionLabel.Alignment = ToolStripItemAlignment.Right;
-        progressCaptionLabel.AutoSize = false;
-        progressCaptionLabel.DisplayStyle = ToolStripItemDisplayStyle.Text;
-        progressCaptionLabel.Margin = new Padding(2, 2, 0, 2);
-        progressCaptionLabel.Name = "progressCaptionLabel";
-        progressCaptionLabel.Size = new Size(60, 22);
-        progressCaptionLabel.Text = "Progress";
-
-        progressSeparator.Alignment = ToolStripItemAlignment.Right;
-        progressSeparator.Margin = new Padding(0, 2, 0, 2);
-        progressSeparator.Name = "progressSeparator";
-        progressSeparator.Size = new Size(6, 23);
-
-        operationStatusLabel.AutoSize = false;
-        operationStatusLabel.DisplayStyle = ToolStripItemDisplayStyle.Text;
-        operationStatusLabel.Name = "operationStatusLabel";
-        operationStatusLabel.Size = new Size(200, 24);
-        operationStatusLabel.Text = "Status: Standby";
-        operationStatusLabel.TextAlign = ContentAlignment.MiddleLeft;
-
-        statusSeparator.Name = "statusSeparator";
-        statusSeparator.Size = new Size(6, 27);
-
-        completionStatusLabel.AutoSize = false;
-        completionStatusLabel.Name = "completionStatusLabel";
-        completionStatusLabel.Size = new Size(400, 24);
-        completionStatusLabel.TextAlign = ContentAlignment.MiddleLeft;
-
-        // Main layout table
-
-        mainLayoutTable.ColumnCount = 14;
-
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-        mainLayoutTable.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 7.142858F));
-
-        mainLayoutTable.Controls.Add(mergeAndSortButton, 5, 6);
-        mainLayoutTable.Controls.Add(sourceFilesPanel, 3, 4);
-        mainLayoutTable.Controls.Add(destinationPanel, 3, 2);
-        mainLayoutTable.Controls.Add(sourceFilesLabel, 1, 4);
-        mainLayoutTable.Controls.Add(destinationLabel, 1, 2);
-        mainLayoutTable.Controls.Add(mergeButton, 5, 7);
-        mainLayoutTable.Controls.Add(sortButton, 7, 7);
-        mainLayoutTable.Controls.Add(directoryPathPanel, 3, 3);
-        mainLayoutTable.Controls.Add(targetModePanel, 3, 1);
-
-        mainLayoutTable.Dock = DockStyle.Fill;
-        mainLayoutTable.Location = new Point(0, 25);
-        mainLayoutTable.Margin = new Padding(0);
-        mainLayoutTable.Name = "mainLayoutTable";
-        mainLayoutTable.RowCount = 9;
-        mainLayoutTable.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
-        mainLayoutTable.RowStyles.Add(new RowStyle());
-        mainLayoutTable.RowStyles.Add(new RowStyle());
-        mainLayoutTable.RowStyles.Add(new RowStyle());
-        mainLayoutTable.RowStyles.Add(new RowStyle());
-        mainLayoutTable.RowStyles.Add(new RowStyle(SizeType.Percent, 20F));
-        mainLayoutTable.RowStyles.Add(new RowStyle());
-        mainLayoutTable.RowStyles.Add(new RowStyle());
-        mainLayoutTable.RowStyles.Add(new RowStyle(SizeType.Percent, 40F));
-        mainLayoutTable.Size = new Size(1164, 345);
-        mainLayoutTable.TabIndex = 1;
-
-        // Merge and sort button
-
-        mergeAndSortButton.AutoSize = true;
-        mergeAndSortButton.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        mainLayoutTable.SetColumnSpan(mergeAndSortButton, 4);
-        mergeAndSortButton.Dock = DockStyle.Fill;
-        mergeAndSortButton.Enabled = false;
-        mergeAndSortButton.Font = new Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        mergeAndSortButton.Location = new Point(418, 227);
-        mergeAndSortButton.Name = "mergeAndSortButton";
-        mergeAndSortButton.Size = new Size(326, 29);
-        mergeAndSortButton.TabIndex = 14;
-        mergeAndSortButton.Text = "Merge && Sort";
-        mergeAndSortButton.UseVisualStyleBackColor = true;
-        mergeAndSortButton.Click += ButtonMergeAndSort_Click;
-
-        // Source files panel
-
-        sourceFilesPanel.AutoSize = true;
-        mainLayoutTable.SetColumnSpan(sourceFilesPanel, 10);
-        sourceFilesPanel.Controls.Add(sourceFilesBrowseButton);
-        sourceFilesPanel.Controls.Add(sourceFilesTextBox);
-        sourceFilesPanel.Dock = DockStyle.Fill;
-        sourceFilesPanel.Location = new Point(249, 154);
-        sourceFilesPanel.Margin = new Padding(0);
-        sourceFilesPanel.Name = "sourceFilesPanel";
-        sourceFilesPanel.Size = new Size(830, 46);
-        sourceFilesPanel.TabIndex = 10;
-
-        sourceFilesBrowseButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        sourceFilesBrowseButton.FlatStyle = FlatStyle.System;
-        sourceFilesBrowseButton.Font = new Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        sourceFilesBrowseButton.Location = new Point(711, 9);
-        sourceFilesBrowseButton.Name = "sourceFilesBrowseButton";
-        sourceFilesBrowseButton.Size = new Size(115, 34);
-        sourceFilesBrowseButton.TabIndex = 1;
-        sourceFilesBrowseButton.Text = "Select File(s)";
-        sourceFilesBrowseButton.UseVisualStyleBackColor = true;
-        sourceFilesBrowseButton.Click += ButtonSelectionFile_Click;
-
-        sourceFilesTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        sourceFilesTextBox.BackColor = SystemColors.ControlLightLight;
-        sourceFilesTextBox.BorderStyle = BorderStyle.FixedSingle;
-        sourceFilesTextBox.Font = new Font("Calibri", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        sourceFilesTextBox.Location = new Point(3, 9);
-        sourceFilesTextBox.MinimumSize = new Size(300, 34);
-        sourceFilesTextBox.Multiline = true;
-        sourceFilesTextBox.Name = "sourceFilesTextBox";
-        sourceFilesTextBox.ReadOnly = true;
-        sourceFilesTextBox.Size = new Size(703, 34);
-        sourceFilesTextBox.TabIndex = 0;
-        sourceFilesTextBox.WordWrap = false;
-
-        // Destination panel
-
-        destinationPanel.AutoSize = true;
-        destinationPanel.AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        mainLayoutTable.SetColumnSpan(destinationPanel, 10);
-        destinationPanel.Controls.Add(destinationBrowseButton);
-        destinationPanel.Controls.Add(destinationFileNameTextBox);
-        destinationPanel.Dock = DockStyle.Fill;
-        destinationPanel.Location = new Point(249, 73);
-        destinationPanel.Margin = new Padding(0);
-        destinationPanel.Name = "destinationPanel";
-        destinationPanel.Size = new Size(830, 47);
-        destinationPanel.TabIndex = 1;
-
-        destinationBrowseButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        destinationBrowseButton.FlatStyle = FlatStyle.System;
-        destinationBrowseButton.Font = new Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        destinationBrowseButton.Location = new Point(711, 7);
-        destinationBrowseButton.Name = "destinationBrowseButton";
-        destinationBrowseButton.Size = new Size(115, 34);
-        destinationBrowseButton.TabIndex = 1;
-        destinationBrowseButton.Text = "Select";
-        destinationBrowseButton.UseVisualStyleBackColor = true;
-        destinationBrowseButton.Click += ButtonTargetFile_Click;
-
-        destinationFileNameTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        destinationFileNameTextBox.BackColor = SystemColors.ControlLightLight;
-        destinationFileNameTextBox.BorderStyle = BorderStyle.FixedSingle;
-        destinationFileNameTextBox.Font = new Font("Calibri", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-        destinationFileNameTextBox.Location = new Point(3, 7);
-        destinationFileNameTextBox.MinimumSize = new Size(300, 34);
-        destinationFileNameTextBox.Multiline = true;
-        destinationFileNameTextBox.Name = "destinationFileNameTextBox";
-        destinationFileNameTextBox.ReadOnly = true;
-        destinationFileNameTextBox.Size = new Size(703, 34);
-        destinationFileNameTextBox.TabIndex = 0;
-        destinationFileNameTextBox.WordWrap = false;
-        destinationFileNameTextBox.Enter += TextBoxTargetFileFilename_Enter;
-        destinationFileNameTextBox.KeyDown += TextBoxTargetFileFilename_KeyDown;
-        destinationFileNameTextBox.Leave += TextBoxTargetFileFilename_Leave;
-
-        // Source files label
-
-        mainLayoutTable.SetColumnSpan(sourceFilesLabel, 2);
-        sourceFilesLabel.Dock = DockStyle.Right;
-        sourceFilesLabel.Font = new Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        sourceFilesLabel.Location = new Point(90, 157);
-        sourceFilesLabel.Margin = new Padding(3);
-        sourceFilesLabel.Name = "sourceFilesLabel";
-        sourceFilesLabel.Size = new Size(156, 40);
-        sourceFilesLabel.TabIndex = 6;
-        sourceFilesLabel.Text = "Select Source File";
-        sourceFilesLabel.TextAlign = ContentAlignment.MiddleRight;
-
-        // Destination label
-
-        mainLayoutTable.SetColumnSpan(destinationLabel, 2);
-        destinationLabel.Dock = DockStyle.Right;
-        destinationLabel.Font = new Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        destinationLabel.Location = new Point(86, 76);
-        destinationLabel.Margin = new Padding(3);
-        destinationLabel.Name = "destinationLabel";
-        destinationLabel.Size = new Size(160, 41);
-        destinationLabel.TabIndex = 9;
-        destinationLabel.Text = "Select Destination File";
-        destinationLabel.TextAlign = ContentAlignment.MiddleRight;
-
-        // Merge button
-
-        mergeButton.AutoSize = true;
-        mainLayoutTable.SetColumnSpan(mergeButton, 2);
-        mergeButton.Dock = DockStyle.Fill;
-        mergeButton.Enabled = false;
-        mergeButton.Font = new Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        mergeButton.Location = new Point(418, 262);
-        mergeButton.Name = "mergeButton";
-        mergeButton.Size = new Size(160, 29);
-        mergeButton.TabIndex = 4;
-        mergeButton.Text = "Merge";
-        mergeButton.UseVisualStyleBackColor = true;
-        mergeButton.Click += ButtonMerge_Click;
-
-        // Sort button
-
-        sortButton.AutoSize = true;
-        mainLayoutTable.SetColumnSpan(sortButton, 2);
-        sortButton.Dock = DockStyle.Fill;
-        sortButton.Enabled = false;
-        sortButton.Font = new Font("Calibri", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        sortButton.Location = new Point(584, 262);
-        sortButton.Name = "sortButton";
-        sortButton.Size = new Size(160, 29);
-        sortButton.TabIndex = 5;
-        sortButton.Text = "Sort";
-        sortButton.UseVisualStyleBackColor = true;
-        sortButton.Click += ButtonSort_Click;
-
-        // Directory path panel
-
-        directoryPathPanel.AutoSize = true;
-        mainLayoutTable.SetColumnSpan(directoryPathPanel, 10);
-        directoryPathPanel.Controls.Add(directoryPathLabel);
-        directoryPathPanel.Dock = DockStyle.Fill;
-        directoryPathPanel.Location = new Point(252, 123);
-        directoryPathPanel.Name = "directoryPathPanel";
-        directoryPathPanel.Size = new Size(824, 28);
-        directoryPathPanel.TabIndex = 12;
-
-        directoryPathLabel.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        directoryPathLabel.Font = new Font("Calibri", 9F, FontStyle.Italic, GraphicsUnit.Point, 0);
-        directoryPathLabel.Location = new Point(-1, -3);
-        directoryPathLabel.Margin = new Padding(3);
-        directoryPathLabel.Name = "directoryPathLabel";
-        directoryPathLabel.Size = new Size(825, 28);
-        directoryPathLabel.TabIndex = 11;
-
-        // Target mode panel
-
-        targetModePanel.AutoSize = true;
-        mainLayoutTable.SetColumnSpan(targetModePanel, 10);
-        targetModePanel.Controls.Add(createNewFileRadioButton);
-        targetModePanel.Controls.Add(useExistingFileRadioButton);
-        targetModePanel.Dock = DockStyle.Fill;
-        targetModePanel.Location = new Point(249, 49);
-        targetModePanel.Margin = new Padding(0);
-        targetModePanel.Name = "targetModePanel";
-        targetModePanel.Size = new Size(830, 24);
-        targetModePanel.TabIndex = 13;
-
-        createNewFileRadioButton.AutoSize = true;
-        createNewFileRadioButton.Font = new Font("Calibri", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        createNewFileRadioButton.Location = new Point(101, 3);
-        createNewFileRadioButton.Name = "createNewFileRadioButton";
-        createNewFileRadioButton.Size = new Size(83, 18);
-        createNewFileRadioButton.TabIndex = 1;
-        createNewFileRadioButton.Text = "Create New";
-        createNewFileRadioButton.UseVisualStyleBackColor = true;
-        createNewFileRadioButton.CheckedChanged += TargetFileMode_CheckedChanged;
-
-        useExistingFileRadioButton.AutoSize = true;
-        useExistingFileRadioButton.Font = new Font("Calibri", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-        useExistingFileRadioButton.Location = new Point(5, 3);
-        useExistingFileRadioButton.Name = "useExistingFileRadioButton";
-        useExistingFileRadioButton.Size = new Size(86, 18);
-        useExistingFileRadioButton.TabIndex = 0;
-        useExistingFileRadioButton.Text = "Use Existing";
-        useExistingFileRadioButton.UseVisualStyleBackColor = true;
-        useExistingFileRadioButton.CheckedChanged += TargetFileMode_CheckedChanged;
-
-        // Main menu strip
-
-        mainMenuStrip.Items.AddRange(new ToolStripItem[]
-        {
-            fileMenuButton,
-            mainMenuSeparator,
-            templateMenuButton,
-            templateMenuEndSeparator
-        });
-        mainMenuStrip.Location = new Point(0, 0);
-        mainMenuStrip.Name = "mainMenuStrip";
-        mainMenuStrip.RenderMode = ToolStripRenderMode.Professional;
-        mainMenuStrip.Size = new Size(1164, 25);
-        mainMenuStrip.TabIndex = 0;
-        mainMenuStrip.Text = "mainMenuStrip";
-
-        // File menu
-
-        fileMenuButton.DisplayStyle = ToolStripItemDisplayStyle.Text;
-        fileMenuButton.DropDownItems.AddRange(new ToolStripItem[]
-        {
-            openFileMenuItem,
-            openContainingFolderMenuItem,
-            fileMenuOpenSeparator,
-            loadLastFileMenuItem,
-            fileMenuResetSeparator,
-            resetProgramMenuItem
-        });
-        fileMenuButton.Margin = new Padding(2, 0, 2, 0);
-        fileMenuButton.Name = "fileMenuButton";
-        fileMenuButton.Size = new Size(38, 25);
-        fileMenuButton.Text = "File";
-
-        openFileMenuItem.Enabled = false;
-        openFileMenuItem.Name = "openFileMenuItem";
-        openFileMenuItem.Size = new Size(201, 22);
-        openFileMenuItem.Text = "Open File";
-        openFileMenuItem.Click += ButtonOpenFile_Click;
-
-        openContainingFolderMenuItem.Enabled = false;
-        openContainingFolderMenuItem.Name = "openContainingFolderMenuItem";
-        openContainingFolderMenuItem.Size = new Size(201, 22);
-        openContainingFolderMenuItem.Text = "Open Containing Folder";
-        openContainingFolderMenuItem.Click += ButtonOpenFolder_Click;
-
-        fileMenuOpenSeparator.Name = "fileMenuOpenSeparator";
-        fileMenuOpenSeparator.Size = new Size(198, 6);
-
-        loadLastFileMenuItem.Name = "loadLastFileMenuItem";
-        loadLastFileMenuItem.Size = new Size(201, 22);
-        loadLastFileMenuItem.Text = "Load Last File";
-        loadLastFileMenuItem.Click += LoadLastFileToolStripMenuItem_Click;
-
-        fileMenuResetSeparator.Name = "fileMenuResetSeparator";
-        fileMenuResetSeparator.Size = new Size(198, 6);
-
-        resetProgramMenuItem.Name = "resetProgramMenuItem";
-        resetProgramMenuItem.Size = new Size(201, 22);
-        resetProgramMenuItem.Text = "Reset Program";
-        resetProgramMenuItem.Click += ButtonReset_Click;
-
-        mainMenuSeparator.Name = "mainMenuSeparator";
-        mainMenuSeparator.Size = new Size(6, 25);
-
-        // Template menu
-
-        templateMenuButton.DisplayStyle = ToolStripItemDisplayStyle.Text;
-        templateMenuButton.DropDownItems.AddRange(new ToolStripItem[]
-        {
-            addCoverPageMenuItem,
-            addSummaryPageMenuItem,
-            templateMenuDownloadSeparator,
-            downloadTemplateFileMenuItem,
-            mergeReportWorkbookMenuItem,
-            templateMenuMergeSeparator,
-            mergeCoverPageMenuItem,
-            mergeSummaryPageMenuItem
-        });
-        templateMenuButton.Name = "templateMenuButton";
-        templateMenuButton.Size = new Size(69, 22);
-        templateMenuButton.Text = "Template";
-
-        addCoverPageMenuItem.Name = "addCoverPageMenuItem";
-        addCoverPageMenuItem.Size = new Size(204, 22);
-        addCoverPageMenuItem.Text = "Add Cover Page";
-        addCoverPageMenuItem.Click += AddCoverPageToolStripMenuItem_Click;
-
-        addSummaryPageMenuItem.Name = "addSummaryPageMenuItem";
-        addSummaryPageMenuItem.Size = new Size(204, 22);
-        addSummaryPageMenuItem.Text = "Add Summary Page";
-        addSummaryPageMenuItem.Click += AddSummaryPageToolStripMenuItem_Click;
-
-        templateMenuDownloadSeparator.Name = "templateMenuDownloadSeparator";
-        templateMenuDownloadSeparator.Size = new Size(201, 6);
-
-        downloadTemplateFileMenuItem.Name = "downloadTemplateFileMenuItem";
-        downloadTemplateFileMenuItem.Size = new Size(204, 22);
-        downloadTemplateFileMenuItem.Text = "Download Template File";
-        downloadTemplateFileMenuItem.Click += DownloadTemplateFileToolStripMenuItem_Click;
-
-        mergeReportWorkbookMenuItem.Name = "mergeReportWorkbookMenuItem";
-        mergeReportWorkbookMenuItem.Size = new Size(204, 22);
-        mergeReportWorkbookMenuItem.Text = "Merge Report Workbook";
-        mergeReportWorkbookMenuItem.Click += MergeReportWorkbookToolStripMenuItem_Click;
-
-        templateMenuMergeSeparator.Name = "templateMenuMergeSeparator";
-        templateMenuMergeSeparator.Size = new Size(201, 6);
-
-        mergeCoverPageMenuItem.Name = "mergeCoverPageMenuItem";
-        mergeCoverPageMenuItem.Size = new Size(204, 22);
-        mergeCoverPageMenuItem.Text = "Merge Cover Page";
-        mergeCoverPageMenuItem.Click += MergeCoverPageToolStripMenuItem_Click;
-
-        mergeSummaryPageMenuItem.Name = "mergeSummaryPageMenuItem";
-        mergeSummaryPageMenuItem.Size = new Size(204, 22);
-        mergeSummaryPageMenuItem.Text = "Merge Summary Page";
-        mergeSummaryPageMenuItem.Click += MergeSummaryPageToolStripMenuItem_Click;
-
-        templateMenuEndSeparator.Name = "templateMenuEndSeparator";
-        templateMenuEndSeparator.Size = new Size(6, 25);
-
-        // Form
-
-        AutoScaleDimensions = new SizeF(6F, 13F);
-        AutoScaleMode = AutoScaleMode.Font;
-        AutoSizeMode = AutoSizeMode.GrowAndShrink;
-        BackColor = Color.LightCyan;
-        ClientSize = new Size(1164, 370);
-        Controls.Add(mainPanel);
-        FormBorderStyle = FormBorderStyle.FixedDialog;
-        MaximizeBox = false;
-        MinimizeBox = false;
-        Name = "FileSelectionForm";
-        SizeGripStyle = SizeGripStyle.Hide;
-        StartPosition = FormStartPosition.CenterScreen;
-        Text = "XP DVT Report Preparation";
-        Load += Form1_Load;
-
-        mainPanel.ResumeLayout(false);
-        mainPanel.PerformLayout();
-        statusStrip.ResumeLayout(false);
-        statusStrip.PerformLayout();
-        mainLayoutTable.ResumeLayout(false);
-        mainLayoutTable.PerformLayout();
-        sourceFilesPanel.ResumeLayout(false);
-        sourceFilesPanel.PerformLayout();
-        destinationPanel.ResumeLayout(false);
-        destinationPanel.PerformLayout();
-        directoryPathPanel.ResumeLayout(false);
-        targetModePanel.ResumeLayout(false);
-        targetModePanel.PerformLayout();
-        mainMenuStrip.ResumeLayout(false);
-        mainMenuStrip.PerformLayout();
-        ResumeLayout(false);
     }
 
     protected override void Dispose(bool disposing)
