@@ -75,10 +75,7 @@ public class FileSelectionPresenter : IFileSelectionPresenter
         }
     }
 
-    public void OnFilenameSet(string filename)
-    {
-        model.NewFileName = filename;
-    }
+    public void OnFilenameSet(string filename) => model.NewFileName = filename;
 
     public void OnReset(object sender, EventArgs e)
     {
@@ -128,10 +125,7 @@ public class FileSelectionPresenter : IFileSelectionPresenter
         });
     }
 
-    public void OnModelStateChanged(object sender, ModelStateChangedEventArgs e)
-    {
-        (view as Control)?.SafeInvoke(() => UpdateView(e));
-    }
+    public void OnModelStateChanged(object sender, ModelStateChangedEventArgs e) => (view as Control)?.SafeInvoke(() => UpdateView(e));
 
     public async Task<bool> RunOperationAsync(OperationRequested op, Func<Task> action)
     {
@@ -277,7 +271,6 @@ public class FileSelectionPresenter : IFileSelectionPresenter
 
             adder.AddCoverPage(
                 baseFile: model.ExistingBaseFilePath,
-                templateFile: GetReportTemplatePath(),
                 reportProgress: percent => view.SetProgress(percent),
                 reportStatus: message => view.SetOngoingStatus(message));
         });
@@ -291,7 +284,6 @@ public class FileSelectionPresenter : IFileSelectionPresenter
 
             adder.AddSummaryPage(
                 baseFile: model.ExistingBaseFilePath,
-                templateFile: GetReportTemplatePath(),
                 reportProgress: percent => view.SetProgress(percent),
                 reportStatus: message => view.SetOngoingStatus(message));
         });
