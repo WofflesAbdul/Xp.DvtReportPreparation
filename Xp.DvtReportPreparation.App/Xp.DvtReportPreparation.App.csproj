@@ -145,5 +145,35 @@
       <Install>false</Install>
     </BootstrapperPackage>
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
+
+	<Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+
+	<Target Name="GenerateReleaseVersionMetadata" BeforeTargets="CoreCompile">
+		<Exec
+		  Condition="'$(ReleaseVersion)' == ''"
+		  Command="git describe --tags --exact-match --match &quot;v[0-9]*.[0-9]*.[0-9]*&quot;"
+		  WorkingDirectory="$(MSBuildProjectDirectory)\.."
+		  ConsoleToMSBuild="true"
+		  IgnoreExitCode="true">
+			<Output TaskParameter="ConsoleOutput" PropertyName="_GitReleaseVersion" />
+		</Exec>
+
+		<PropertyGroup>
+			<ReleaseVersion Condition="'$(ReleaseVersion)' == '' and '$(_GitReleaseVersion)' != ''">$(_GitReleaseVersion)</ReleaseVersion>
+			<ReleaseVersion Condition="'$(ReleaseVersion)' == ''">Development build</ReleaseVersion>
+		</PropertyGroup>
+
+		<MakeDir Directories="$(IntermediateOutputPath)" />
+
+		<WriteLinesToFile
+		  File="$(IntermediateOutputPath)ReleaseVersion.g.cs"
+		  Lines="[assembly: System.Reflection.AssemblyMetadata(&quot;ReleaseVersion&quot;, &quot;$(ReleaseVersion)&quot;)]"
+		  Overwrite="true"
+		  Encoding="UTF-8" />
+
+		<ItemGroup>
+			<Compile Include="$(IntermediateOutputPath)ReleaseVersion.g.cs" />
+		</ItemGroup>
+	</Target>
 </Project>

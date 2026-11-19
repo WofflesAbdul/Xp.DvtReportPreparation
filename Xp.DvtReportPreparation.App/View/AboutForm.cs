@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
@@ -13,6 +12,7 @@ namespace Xp.DvtReportPreparation.App.View
     {
         private const int ComponentHeight = 50;
         private const int MaximumVisibleComponents = 3;
+        private const string ReleaseVersionMetadataKey = "ReleaseVersion";
 
         private Label applicationVersionLabel;
         private FlowLayoutPanel componentsPanel;
@@ -22,10 +22,23 @@ namespace Xp.DvtReportPreparation.App.View
         {
             InitializeComponent();
 
-            applicationVersionLabel.Text = Assembly.GetExecutingAssembly()
-                .GetName().Version.ToString();
+            applicationVersionLabel.Text = GetApplicationVersion();
 
             LoadComponents();
+        }
+
+        private static string GetApplicationVersion()
+        {
+            var releaseVersion = Assembly.GetExecutingAssembly()
+                .GetCustomAttributes(typeof(AssemblyMetadataAttribute), false)
+                .OfType<AssemblyMetadataAttribute>()
+                .FirstOrDefault(attribute =>
+                    attribute.Key == ReleaseVersionMetadataKey);
+
+            return releaseVersion == null
+                || string.IsNullOrWhiteSpace(releaseVersion.Value)
+                    ? "Development build"
+                    : releaseVersion.Value;
         }
 
         private void LoadComponents()
