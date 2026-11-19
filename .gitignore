@@ -29,3 +29,4 @@ PublishSettings.local.props
 *.tmp
 *.bak
 *.log
+PublishSettings.props
