@@ -112,6 +112,9 @@ public partial class FileSelectionForm : Form, IFileSelectionView
         sourceFilesBrowseButton.Click += ButtonSelectionFile_Click;
         destinationBrowseButton.Click += ButtonTargetFile_Click;
 
+        // About button
+        aboutButton.Click += AboutButton_Click;
+
         // Destination filename events
         destinationFileNameTextBox.Enter += TextBoxTargetFileFilename_Enter;
         destinationFileNameTextBox.KeyDown += TextBoxTargetFileFilename_KeyDown;
@@ -123,8 +126,8 @@ public partial class FileSelectionForm : Form, IFileSelectionView
 
         controlsToDisable.AddRange(new Control[]
         {
-        destinationBrowseButton,
-        sourceFilesBrowseButton
+            destinationBrowseButton,
+            sourceFilesBrowseButton
         });
 
         toolStripButtonsToDisable.Add(fileMenuButton);
@@ -439,6 +442,14 @@ public partial class FileSelectionForm : Form, IFileSelectionView
         }
 
         await presenter.RunOperationAsync(OperationRequested.MergeReportWorkbook, () => presenter.MergeReportWorkbookAction(sourceFile));
+    }
+
+    private void AboutButton_Click(object sender, EventArgs e)
+    {
+        using (var aboutForm = new Xp.DvtReportPreparation.App.View.AboutForm())
+        {
+            aboutForm.ShowDialog(this);
+        }
     }
 
     private void InitializeComponent()
