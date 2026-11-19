@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Project>
-  <PropertyGroup>
-    <!-- Replace with your ClickOnce deployment location. -->
-    <ClickOnceInstallUrl>\\SERVER\SHARE\APPLICATION\</ClickOnceInstallUrl>
+	<PropertyGroup>
+		<!-- Replace with your internal ClickOnce deployment location. -->
+		<ClickOnceDeploymentPath>YOUR_INTERNAL_DEPLOYMENT_PATH</ClickOnceDeploymentPath>
 
-    <!-- Replace with the thumbprint of your local ClickOnce signing certificate. -->
-    <ManifestCertificateThumbprint>YOUR_CERTIFICATE_THUMBPRINT</ManifestCertificateThumbprint>
+		<!-- Replace with the thumbprint of your local ClickOnce signing certificate. -->
+		<ManifestCertificateThumbprint>YOUR_CERTIFICATE_THUMBPRINT</ManifestCertificateThumbprint>
 
-    <!-- Replace with your local signing certificate filename. -->
-    <ManifestKeyFile>YOUR_CERTIFICATE.pfx</ManifestKeyFile>
-  </PropertyGroup>
+		<!-- Replace with your local signing certificate filename. -->
+		<ManifestKeyFile>YOUR_CERTIFICATE.pfx</ManifestKeyFile>
+	</PropertyGroup>
 </Project>
