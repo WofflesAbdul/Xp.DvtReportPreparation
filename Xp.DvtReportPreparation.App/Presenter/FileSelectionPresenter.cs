@@ -303,63 +303,11 @@ public class FileSelectionPresenter : IFileSelectionPresenter
         }
     }
 
-    public async Task DownloadTemplateFileAsync(string destinationPath)
+    public Task DownloadTemplateFileAsync(string destinationPath)
     {
-        string templatePath = GetReportTemplatePath();
+        ExcelTemplate.ExportTemplate(destinationPath);
 
-        if (!File.Exists(templatePath))
-        {
-            throw new FileNotFoundException(
-                "The report template could not be found.",
-                templatePath);
-        }
-
-        await RunOnStaThreadAsync(() =>
-        {
-            Microsoft.Office.Interop.Excel.Application excel = null;
-            Microsoft.Office.Interop.Excel.Workbook workbook = null;
-
-            try
-            {
-                excel = new Microsoft.Office.Interop.Excel.Application
-                {
-                    Visible = false,
-                    DisplayAlerts = false
-                };
-
-                workbook = excel.Workbooks.Open(templatePath);
-
-                workbook.SaveAs(
-                    destinationPath,
-                    Microsoft.Office.Interop.Excel.XlFileFormat.xlOpenXMLWorkbook);
-            }
-            finally
-            {
-                if (workbook != null)
-                {
-                    try
-                    {
-                        workbook.Close(SaveChanges: false);
-                    }
-                    finally
-                    {
-                        System.Runtime.InteropServices.Marshal.ReleaseComObject(workbook);
-                    }
-                }
-
-                if (excel != null)
-                {
-                    try
-                    {
-                        excel.Quit();
-                    }
-                    finally
-                    {
-                        System.Runtime.InteropServices.Marshal.ReleaseComObject(excel);
-                    }
-                }
-            }
-        });
+        return Task.CompletedTask;
     }
 
     public string SelectSourceWorkbook()
@@ -429,14 +377,6 @@ public class FileSelectionPresenter : IFileSelectionPresenter
                 sourceFile: sourceFile,
                 reportProgress: percent => view.SetProgress(percent),
                 reportStatus: message => view.SetOngoingStatus(message)));
-    }
-
-    private static string GetReportTemplatePath()
-    {
-        return Path.Combine(
-            AppDomain.CurrentDomain.BaseDirectory,
-            "Resource",
-            "DvtReportTemplate.xltx");
     }
 
     private static Task RunOnStaThreadAsync(Action action)

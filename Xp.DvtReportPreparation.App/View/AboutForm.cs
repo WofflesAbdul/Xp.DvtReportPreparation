@@ -251,7 +251,7 @@ namespace Xp.DvtReportPreparation.App.View
             componentsPanel.AutoScroll = true;
             componentsPanel.FlowDirection = FlowDirection.TopDown;
             componentsPanel.Location = new Point(40, 315);
-            componentsPanel.Size = new Size(375, ComponentHeight);
+            componentsPanel.Size = new Size(375, 50);
             componentsPanel.WrapContents = false;
             componentsPanel.Padding = new Padding(0);
 
