@@ -76,7 +76,7 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="Xp.DvtReportWorkbookToolkit, Version=0.0.2.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\Xp.DvtReportWorkbookToolkit.0.0.8\lib\net48\Xp.DvtReportWorkbookToolkit.dll</HintPath>
+      <HintPath>..\packages\Xp.DvtReportWorkbookToolkit.0.1.1\lib\net48\Xp.DvtReportWorkbookToolkit.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>
