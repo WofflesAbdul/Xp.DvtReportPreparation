@@ -54,28 +54,18 @@ Copy `PublishSettings.example.props` to `PublishSettings.props` and configure th
 
 Both files and signing certificates must remain outside source control.
 
-Publish using Developer PowerShell for Visual Studio:
+Run `Publish-ClickOnce.ps1` from the repository root using PowerShell:
 
-```powershell
-$ErrorActionPreference = "Stop"
+    # Validate configuration and the next deployment version.
+    .\Publish-ClickOnce.ps1 -ValidateOnly
 
-$publishPath = Read-Host "Enter the ClickOnce deployment path"
+    # Build and verify the local ClickOnce package without deploying.
+    .\Publish-ClickOnce.ps1 -PrepareOnly
 
-if ([string]::IsNullOrWhiteSpace($publishPath)) {
-    throw "The ClickOnce deployment path is required."
-}
+    # Build, verify, back up, and deploy the application.
+    .\Publish-ClickOnce.ps1
 
-msbuild ".\Xp.DvtReportPreparation.App\Xp.DvtReportPreparation.App.csproj" `
-    /t:Publish `
-    /p:Configuration=Release `
-    /p:Platform=AnyCPU `
-    "/p:PublishDir=$publishPath" `
-    /v:minimal
-
-if ($LASTEXITCODE -ne 0) {
-    throw "ClickOnce publishing failed."
-}
-```
+The deployment script publishes locally first, verifies the generated files, and copies the deployment manifest last. It keeps a backup for rollback if deployment fails.
 
 ## Source Control
 
@@ -89,4 +79,3 @@ The following files and directories are excluded from source control:
 - `app.publish/` and `publish/`
 
 Only commit source files, shared project configuration, and documentation.
-
