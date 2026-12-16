@@ -10,6 +10,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>Xp.DvtReportPreparation.App</RootNamespace>
     <AssemblyName>Xp.DvtReportPreparation.App</AssemblyName>
+    <ApplicationIcon>Resources\Xp.DvtReportPreparation.ico</ApplicationIcon>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
@@ -76,7 +77,7 @@
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
     <Reference Include="Xp.DvtReportWorkbookToolkit, Version=0.0.2.0, Culture=neutral, processorArchitecture=MSIL">
-      <HintPath>..\packages\Xp.DvtReportWorkbookToolkit.0.1.1\lib\net48\Xp.DvtReportWorkbookToolkit.dll</HintPath>
+      <HintPath>..\packages\Xp.DvtReportWorkbookToolkit.0.1.2\lib\net48\Xp.DvtReportWorkbookToolkit.dll</HintPath>
     </Reference>
   </ItemGroup>
   <ItemGroup>

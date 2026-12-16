@@ -293,9 +293,9 @@ public class FileSelectionPresenter : IFileSelectionPresenter
         using (var dialog = new SaveFileDialog())
         {
             dialog.Title = "Download Report Template";
-            dialog.Filter = "Excel Workbook (*.xlsx)|*.xlsx";
-            dialog.FileName = "DvtReportTemplate.xlsx";
-            dialog.DefaultExt = "xlsx";
+            dialog.Filter = "Excel Template (*.xltx)|*.xltx";
+            dialog.FileName = "DvtReportTemplate.xltx";
+            dialog.DefaultExt = "xltx";
             dialog.AddExtension = true;
             dialog.OverwritePrompt = true;
 

@@ -83,6 +83,7 @@ public partial class FileSelectionForm : Form, IFileSelectionView
     public FileSelectionForm()
     {
         InitializeComponent();
+        this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 
         presenter = new FileSelectionPresenter(new FileSelectionModel(), this);
 
@@ -398,6 +399,14 @@ public partial class FileSelectionForm : Form, IFileSelectionView
 
     private async void DownloadTemplateFileToolStripMenuItem_Click(object sender, EventArgs e)
     {
+        MessageBox.Show(
+            "This will download an Excel template (.xltx).\n\n" +
+            "Opening the downloaded file in Excel will create a new workbook based on the template. " +
+            "The original template will remain unchanged.",
+            "Download Report Template",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information);
+
         string destinationPath = presenter.SelectTemplateDestination();
 
         if (string.IsNullOrWhiteSpace(destinationPath))
