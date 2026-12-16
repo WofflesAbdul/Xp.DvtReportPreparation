@@ -83,6 +83,7 @@ public partial class FileSelectionForm : Form, IFileSelectionView
     public FileSelectionForm()
     {
         InitializeComponent();
+        this.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
 
         presenter = new FileSelectionPresenter(new FileSelectionModel(), this);
 

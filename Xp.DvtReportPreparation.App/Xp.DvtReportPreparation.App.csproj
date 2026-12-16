@@ -10,6 +10,7 @@
     <OutputType>WinExe</OutputType>
     <RootNamespace>Xp.DvtReportPreparation.App</RootNamespace>
     <AssemblyName>Xp.DvtReportPreparation.App</AssemblyName>
+    <ApplicationIcon>Resources\Xp.DvtReportPreparation.ico</ApplicationIcon>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
